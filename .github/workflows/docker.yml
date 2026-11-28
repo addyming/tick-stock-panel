@@ -61,6 +61,10 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
+          # 目标仓库不接受 Buildx 默认生成的 OCI 证明清单。
+          # 关闭证明制品，避免推送 application/vnd.oci.empty.v1+json 被拒绝。
+          provenance: false
+          sbom: false
           # GitHub runner 在海外, 关掉国内镜像源(USE_CN_MIRROR=0)
           # 让构建直连官方 npm/PyPI, 反而更快更稳;
           # 本地/国内手动 docker build 仍走 Dockerfile 默认的 CN 镜像。
